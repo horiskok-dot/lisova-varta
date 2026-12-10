@@ -30,7 +30,7 @@ The JavaScript interface uses Leaflet. Node.js serves the app locally and runs t
 
 The journal stays on the device and can be exported as JSON. Weather data are model estimates. Satellite detections require confirmation, and mapped water or access needs field verification. The project is a prototype for preparedness. Fire conditions, road closures and the safety of a route require independent verification.
 
-AI tools assisted coding, debugging and testing during development. Forecasts, observations and routing come from the sources above.
+A shared journal is optional. Run `node server/journal.cjs` to create one and get its access key. In each app, open **Спільний журнал** (Shared journal), enter the server address and use that key. Run the Node server behind HTTPS on a persistent disk for access from other devices. See the [server setup](README.md#спільний-журнал) for configuration and backups.
 
 ```sh
 npm test

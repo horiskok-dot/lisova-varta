@@ -1,6 +1,6 @@
 const NASA_URL='https://firms.modaps.eosdis.nasa.gov/data/active_fire/viirs/csv/J1_VIIRS_C2_Europe_24h.csv';
 const memo=new Map(),pending=new Map(),cooldowns=new Map();
-const headers={'User-Agent':'ForestWatch/0.2 (educational field-inspection app; forest-watch-field.shrewd-earth-4564.chatgpt.site)','Accept':'application/json'};
+const headers={'User-Agent':'ForestWatch/0.2 (educational field-inspection app; https://github.com/horiskok-dot/lisova-varta)','Accept':'application/json'};
 class ApiError extends Error{constructor(message,status=502){super(message);this.status=status;}}
 export function coordinates(params){const lat=Number(params.get('lat')),lng=Number(params.get('lng'));if(!params.has('lat')||!params.has('lng')||params.get('lat').trim()===''||params.get('lng').trim()===''||!Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>84||Math.abs(lng)>179)throw new ApiError('Некоректні координати.',400);return {lat:Math.round(lat*1000)/1000,lng:Math.round(lng*1000)/1000};}
 export function bounds(params){const values=['south','west','north','east'].map(k=>params.get(k));if(values.some(v=>v===null||v.trim()===''))throw new ApiError('Укажіть межі ділянки.',400);const [south,west,north,east]=values.map(Number);if(![south,west,north,east].every(Number.isFinite)||south>=north||west>=east||south< -85||north>85||west< -180||east>180||north-south>10||east-west>15)throw new ApiError('Збільште мапу: ділянка не більш як 10° × 15°.',400);return {south,west,north,east};}

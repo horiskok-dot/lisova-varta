@@ -7,3 +7,5 @@ dist/
 releases/
 
 data/
+
+.forest-data/

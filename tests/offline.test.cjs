@@ -8,7 +8,7 @@ function worker(){const listeners={},stores=new Map();let mode='app',activated=f
 }
 test('offline shell opens from cache after a successful installation',async()=>{const w=worker();await w.install();assert.equal(w.activated(),true);w.mode('offline');const r=await w.request('/');assert.equal(r.status,200);assert.ok((await r.text()).startsWith('Application'));});
 test('login responses cannot replace the cached application',async()=>{const w=worker();await w.install();w.mode('login');assert.equal(await(await w.request('/')).text(),'Login page');w.mode('offline');assert.ok((await(await w.request('/')).text()).startsWith('Application'));});
-test('API and sign-in routes are not intercepted by the offline worker',async()=>{const w=worker();await w.install();assert.equal(await w.request('/api/weather?lat=50&lng=30'),undefined);assert.equal(await w.request('/signin-with-chatgpt'),undefined);});
+test('API and sign-in routes are not intercepted by the offline worker',async()=>{const w=worker();await w.install();assert.equal(await w.request('/api/weather?lat=50&lng=30'),undefined);assert.equal(await w.request('/signin'),undefined);});
 test('installation rejects an authentication page instead of announcing offline readiness',async()=>{const w=worker();w.mode('login');await assert.rejects(w.install(),/Application assets unavailable/);assert.equal(w.activated(),false);});
 
 test('a viewed water cell is available offline only for the same snapshot',async()=>{

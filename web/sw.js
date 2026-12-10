@@ -1,6 +1,6 @@
-const CACHE='forest-watch-v30';
+const CACHE='forest-watch-v31';
 const WATER_CACHE='forest-water-contours';
-const ASSETS=['./','./index.html','./map-only.html','./map-only.css','./map-only.js','./ukraine-boundary.json','./ukraine-mask.js','./style.css','./design.css','./water-sites.css','./core.js','./app.js','./country.js','./ua-places.json','./live.js','./water-sites.js','./water-sites.json','./water-bodies.js','./water-bodies/index.json','./dnipro.js','./dnipro-areas.json','./install.js','./ui.js','./vendor/leaflet.js','./vendor/leaflet.css','./icon.svg','./icons/icon-192.png','./icons/icon-512.png','./manifest.webmanifest'];
+const ASSETS=['./','./index.html','./map-only.html','./map-only.css','./map-only.js','./ukraine-boundary.json','./ukraine-mask.js','./style.css','./design.css','./water-sites.css','./core.js','./app.js','./country.js','./ua-places.json','./live.js','./water-sites.js','./water-sites.json','./water-bodies.js','./water-bodies/index.json','./dnipro.js','./dnipro-areas.json','./install.js','./ui.js','./sync.js','./vendor/leaflet.js','./vendor/leaflet.css','./icon.svg','./icons/icon-192.png','./icons/icon-512.png','./manifest.webmanifest'];
 const urls=ASSETS.map(p=>new URL(p,self.registration.scope).href);
 const allowed=new Set(urls.map(p=>new URL(p).pathname));
 const waterBodyPath=new URL('./water-bodies/',self.registration.scope).pathname;

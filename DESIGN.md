@@ -4,7 +4,7 @@ Build target: the existing Forest Watch product and its forest-green brand. This
 
 ## Reference lock
 
-Live Refero tools were unavailable. Research used Refero's bundled typography, icons and craft-details references, together with the existing deployed interface and the user's mobile/desktop requirement. The dominant direction is a practical cartographic workspace: white working surfaces, forest-green navigation, a large satellite map, and clear source/status distinctions.
+The design references were the existing app, its typography and icon patterns, and the mobile and desktop workflows. The dominant direction is a practical cartographic workspace: white working surfaces, forest-green navigation, a large satellite map, and clear source/status distinctions.
 
 Preserve: the forest palette, source attribution, map geometry, offline journal and existing inspection workflows. Borrow from the craft references: neutral system typography, a limited type scale, consistent outline icons, accessible search, visible keyboard focus, large touch targets, and contained dialog scrolling. No bitmap imagery is needed; the map is the main media and the logo is editable SVG.
 

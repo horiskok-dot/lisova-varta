@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 
 // One-off, reproducible OSM snapshot for the Dnipro preparation layer.
 // Run manually; it never runs as part of an app build.
-const ua='ForestWatch/0.5 (educational field-inspection app; forest-watch-field.shrewd-earth-4564.chatgpt.site)';
+const ua='ForestWatch/0.5 (educational field-inspection app; https://github.com/horiskok-dot/lisova-varta)';
 const boundaryUrl='https://nominatim.openstreetmap.org/search?city=Dnipro&country=Ukraine&format=jsonv2&polygon_geojson=1&limit=1';
 const boundary=(await (await fetch(boundaryUrl,{headers:{'User-Agent':ua}})).json())[0];
 if(boundary?.osm_id!==1017311||!boundary.geojson)throw Error('Dnipro city boundary unavailable');

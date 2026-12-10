@@ -740,3 +740,26 @@ body:not([data-active-view=map]) .stats { display: none; }
   .trip-signals { grid-template-columns: 1fr; }
   .trip-fires { border-inline-start: 0; border-block-start: 1px solid var(--border); }
 }
+
+#sync-dialog { width: min(480px,calc(100% - 24px)); }
+#sync-dialog .dialog-head { margin-bottom: 10px; }
+#sync-dialog .sync-description { color: var(--muted); margin: 0 0 16px; }
+#sync-dialog input { min-height: 44px; font-size: 16px; }
+#sync-dialog .btn { min-height: 44px; white-space: normal; }
+.sync-status {
+  margin: 16px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--tint);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.sync-status[data-kind="error"] { background: #fff3ed; color: #863a26; }
+.sync-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.sync-actions + .sync-actions { margin-top: 10px; }
+
+@media (max-width: 430px) {
+  #sync-dialog { padding-inline: 16px; }
+  .sync-actions .btn { flex: 1 1 125px; }
+}
