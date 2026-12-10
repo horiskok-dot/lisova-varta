@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#edf1ed">
+  <title>Лісова варта · Мапа України</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="water-sites.css">
+  <link rel="stylesheet" href="map-only.css">
+</head>
+<body class="map-only">
+  <main id="map" aria-label="Мапа України з водоймами"></main>
+  <p id="basemap-status" class="map-notice" role="status" hidden></p>
+  <p id="water-bodies-status" class="visually-hidden" role="status"></p>
+  <script src="vendor/leaflet.js"></script>
+  <script src="ukraine-mask.js"></script>
+  <script src="map-only.js"></script>
+  <script src="water-bodies.js"></script>
+</body>
+</html>

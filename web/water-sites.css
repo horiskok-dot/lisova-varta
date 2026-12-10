@@ -2,3 +2,73 @@
 @media(max-width:800px){.water-sites-actions{gap:4px 8px}.water-sites-actions .layer-toggle{width:100%;min-height:44px}.water-sites-actions .btn{flex:1;font-size:11px;min-height:44px}.water-sites-toolbar summary{min-height:44px;display:flex;align-items:center}.water-sites-toolbar .source-list-item{min-height:44px}#water-checklist{width:100%;min-height:44px}}
 .inspection-cluster{display:grid;place-items:center;width:38px;height:38px;border:3px solid #fff;border-radius:50%;background:#277993;color:#fff;font-size:13px;font-weight:700;box-shadow:0 2px 8px #11271e44}
 .water-sites-toolbar .location-status{white-space:normal;overflow:visible;text-overflow:clip;font-size:11px;line-height:1.5}
+
+.water-bodies-controls {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.water-bodies-controls .layer-toggle { margin: 2px 0 0; }
+.water-bodies-controls .location-status { white-space: normal; overflow: visible; }
+#water-bodies-legend {
+  color: inherit;
+  text-decoration-color: #90a5a2;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+.map-bottom .dot.mapped-water {
+  width: 8px;
+  height: 8px;
+  background: #1d7894;
+  border: 1px solid #164758;
+}
+@media (max-width:365px) {
+  .map-bottom { column-gap: 6px; }
+}
+
+.water-sites-toolbar > .layer-toggle { margin: 0 0 4px; }
+.water-kind-options { display: grid; gap: 4px; }
+.water-kind-options .layer-toggle {
+  min-height: 40px;
+  margin: 0;
+  padding: 3px 6px;
+  border-radius: 6px;
+  color: var(--text);
+}
+.water-kind-options .layer-toggle:hover { background: var(--tint); }
+.water-kind-options .layer-toggle:has(input:disabled) { opacity: .6; }
+.water-kind-key {
+  display: grid;
+  place-items: center;
+  flex: 0 0 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 750;
+}
+.inspection-fire_hydrant { background: #aa3933; }
+.inspection-water_tank { background: #215781; }
+.inspection-suction_point { background: #24726b; }
+.inspection-saved {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #327748;
+}
+.inspection-label {
+  padding: 4px 6px;
+  color: #173d32;
+  font-size: 11px;
+  font-weight: 650;
+}
+.water-shape-options { padding: 0 0 4px 2px; }
+.water-shape-options > summary { cursor: pointer; color: var(--primary); font-size: 12px; padding: 6px 0; }
+.map-bottom .dot.mapped-water { background: #8cd9e9; border-color: #1e7892; border-radius: 2px; width: 11px; }
+@media (max-width:800px) {
+  .water-kind-options .layer-toggle, .water-shape-options > summary { min-height: 44px; }
+  .water-shape-options > summary { align-content: center; }
+}

@@ -1,6 +1,6 @@
 'use strict';
 const dniproLayer=L.layerGroup(),dniproRenderer=L.canvas({padding:.5}),dniproButton=$('#dnipro-show'),dniproStatus=$('#dnipro-status');
-let dniproData=null,dniproLoading=null,dniproWaterOnly=false;
+let dniproData=null,dniproLoading=null;
 const dniproNames={wood:'Лісова ділянка',park:'Парк',water:'Водойма'};
 const dniproColors={wood:'#bfdc62',park:'#efbe55',water:'#54c8e6'};
 function dniproDraft(area,coords){
@@ -29,14 +29,14 @@ async function loadDnipro(){
   dniproLoading=fetch('dnipro-areas.json').then(async r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(data=>{
     if(data.source!=='OpenStreetMap'||!Array.isArray(data.areas)||data.areas.length<100)throw Error('Неповні дані про ділянки Дніпра');
     dniproData=data;
-    $('#dnipro-count').textContent=data.areas.length.toLocaleString('uk');
+    $('#dnipro-count').textContent=data.areas.filter(area=>area.kind!=='water').length.toLocaleString('uk');
     return data;
   }).finally(()=>{dniproLoading=null;});
   return dniproLoading;
 }
 function renderDnipro(){
     dniproLayer.clearLayers();
-    const areas=dniproData.areas.filter(area=>!dniproWaterOnly||area.kind==='water');
+    const areas=dniproData.areas.filter(area=>area.kind==='wood'||area.kind==='park');
     for(const area of areas){
       if(!dniproNames[area.kind]||!Array.isArray(area.geometry)||area.geometry.length<4||!/^osm-way-\d+$/.test(area.id))continue;
       const color=dniproColors[area.kind];
@@ -46,22 +46,22 @@ function renderDnipro(){
       shape.on('click',e=>{if(window.ForestMapClick){window.ForestMapClick(e.latlng);map.closePopup();}});
       shape.addTo(dniproLayer);
     }
-    dniproStatus.textContent=`${C.countLabel(areas.length,{one:'контур',few:'контури',many:'контурів'})}${dniproWaterOnly?' водойм':''} OSM · дані ${stamp(dniproData.fetchedAt)}`;
+    dniproStatus.textContent=`${C.countLabel(areas.length,{one:'контур',few:'контури',many:'контурів'})} OSM · дані ${stamp(dniproData.fetchedAt)}`;
 }
-async function showDnipro(focus=true,waterOnly=false){
+async function showDnipro(focus=true){
   dniproButton.disabled=true;
   try{
     await loadDnipro();
-    dniproWaterOnly=waterOnly;renderDnipro();
+    renderDnipro();
     if(!map.hasLayer(dniproLayer))dniproLayer.addTo(map);
     dniproButton.setAttribute('aria-pressed','true');
-    dniproButton.textContent=waterOnly?'Приховати водойми Дніпра':'Приховати ділянки Дніпра';
+    dniproButton.textContent='Приховати ділянки Дніпра';
     if(focus){map.fitBounds([[48.3558547,34.7489459],[48.5763901,35.2421952]],{padding:[20,20]});$('#location-search').value='Дніпро';$('#map-region-title').textContent='Дніпро';}
   }catch(error){dniproStatus.textContent='Не вдалося завантажити ділянки: '+error.message;}
   finally{dniproButton.disabled=false;}
 }
 dniproButton.onclick=()=>{
-  if(map.hasLayer(dniproLayer)){map.removeLayer(dniproLayer);dniproButton.setAttribute('aria-pressed','false');dniproButton.innerHTML='Ділянки Дніпра <span id="dnipro-count">'+(dniproData?.areas.length.toLocaleString('uk')||'100+')+'</span>';}
+  if(map.hasLayer(dniproLayer)){map.removeLayer(dniproLayer);dniproButton.setAttribute('aria-pressed','false');dniproButton.innerHTML='Ділянки Дніпра <span id="dnipro-count">'+(dniproData?.areas.filter(area=>area.kind!=='water').length.toLocaleString('uk')||'100+')+'</span>';}
   else showDnipro();
 };
 window.addEventListener('forest:place-selected',e=>{if(e.detail.id===709930)showDnipro(false);});
